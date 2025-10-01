@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Info</title>
+</head>
+<body>
+    <h1>
+        {% if is_logged_in %}
+            Olá {{ nome }}, Bem vindo de volta!
+        {% else %}
+            Faça login para continuar.
+        {% endif %}
+    </h1>
+
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'contato' '8399999999' %}">Contato</a>
+
+    <p>Número {{ numero }}</p>
+    <p>Data atual: {{ data|date:"d/m/Y" }}</p>
+    <p>
+        Aluno
+
+        {% if idade >= 18 %}
+            maior de idade
+        {% else %}
+            menor de idade
+        {% endif %}
+    </p>
+    <p>
+        {% if role == 'admin' %}
+            Opa adm
+        {% elif role == 'user' %}
+            Opa user
+        {% endif %}
+    </p>
+
+    <ul>
+        {% for produto in produtos %}
+            <li>{{ forloop.counter }}. {{ produto.nome }} - {{ produto.preco }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

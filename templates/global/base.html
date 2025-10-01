@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+            Global
+        {% endblock title %}
+    </title>
+</head>
+<body>
+    <header>
+        Header global
+    </header>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contato' '8399999999' %}">Contato</a>
+    </nav>
+
+    {% block content %}{% endblock content %}
+
+    <footer>
+        Footer global
+    </footer>
+</body>
+</html>
