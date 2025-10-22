@@ -1,0 +1,57 @@
+{% extends "global/base.html" %}
+{% block title %}
+  Lista de Publicações
+{% endblock title %}
+{% block content %}
+  <div class="container">
+    <div class="header-section">
+      <h1>✍️ Publicações (Livro-Autor)</h1>
+      <a href="{% url 'publica_create' %}" class="btn btn-primary">+ Nova Publicação</a>
+    </div>
+
+    {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    
+    {% if publicacoes %}
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Livro</th>
+          <th>Autor</th>
+          <th class="actions-column">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for publica in publicacoes %}
+        <tr>
+          <td>{{ publica.id }}</td>
+          <td>{{ publica.livro.titulo }}</td>
+          <td>{{ publica.autor.nome }}</td>
+          <td class="actions-column">
+            <a href="{% url 'publica_update' publica.id %}" class="btn btn-edit"
+              >✏️ Editar</a
+            >
+            <a href="{% url 'publica_delete' publica.id %}" class="btn btn-delete"
+              >🗑️ Excluir</a
+            >
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+      <p>📭 Nenhuma publicação cadastrada ainda.</p>
+      <a href="{% url 'publica_create' %}" class="btn btn-primary"
+        >Cadastrar Primeira Publicação</a
+      >
+    </div>
+    {% endif %}
+  </div>
+{% endblock content %}

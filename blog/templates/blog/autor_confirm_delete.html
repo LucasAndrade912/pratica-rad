@@ -1,0 +1,22 @@
+{% extends "global/base.html" %} {% block title %}Confirmar Exclusão{% endblock title %} {% block content %}
+<div class="container">
+  <div class="delete-container">
+    <div class="delete-icon">⚠️</div>
+    <h1>Confirmar Exclusão</h1>
+    <p class="delete-warning">
+      Tem certeza que deseja excluir o autor <strong>{{ autor.nome }}</strong>?
+    </p>
+    <p class="delete-info">Esta ação não pode ser desfeita!</p>
+
+    <form method="post" class="delete-form">
+      {% csrf_token %}
+      <div class="form-actions">
+        <button type="submit" class="btn btn-danger">🗑️ Sim, Excluir</button>
+        <a href="{% url 'autor_list' %}" class="btn btn-secondary"
+          >↩️ Cancelar</a
+        >
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock content %}

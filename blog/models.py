@@ -22,6 +22,9 @@ class Livro(models.Model):
     estoque = models.IntegerField()
     editora = models.ForeignKey(Editora, on_delete=models.CASCADE)
 
+    def __str__(self):
+        return f'Livro: {self.titulo} - ({self.isbn})'
+
 
 class Publica(models.Model):
     livro = models.ForeignKey(Livro, on_delete=models.CASCADE)

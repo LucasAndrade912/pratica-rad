@@ -1,0 +1,30 @@
+{% extends "global/base.html" %} {% block title %}{{ action }} Publicação{% endblock title %} {% block content %}
+<div class="container">
+  <div class="form-container">
+    <h1>{{ action }} Publicação</h1>
+
+    <form method="post" class="form">
+      {% csrf_token %}
+
+      <div class="form-group">
+        {{ form.livro.label_tag }} {{ form.livro }} {% if form.livro.errors %}
+        <div class="error-message">{{ form.livro.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        {{ form.autor.label_tag }} {{ form.autor }} {% if form.autor.errors %}
+        <div class="error-message">{{ form.autor.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">💾 Salvar</button>
+        <a href="{% url 'publica_list' %}" class="btn btn-secondary"
+          >↩️ Cancelar</a
+        >
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock content %}

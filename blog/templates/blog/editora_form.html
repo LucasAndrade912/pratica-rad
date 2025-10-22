@@ -1,0 +1,24 @@
+{% extends "global/base.html" %} {% block title %}{{ action }} Editora{% endblock title %} {% block content %}
+<div class="container">
+  <div class="form-container">
+    <h1>{{ action }} Editora</h1>
+
+    <form method="post" class="form">
+      {% csrf_token %}
+
+      <div class="form-group">
+        {{ form.nome.label_tag }} {{ form.nome }} {% if form.nome.errors %}
+        <div class="error-message">{{ form.nome.errors }}</div>
+        {% endif %}
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">💾 Salvar</button>
+        <a href="{% url 'editora_list' %}" class="btn btn-secondary"
+          >↩️ Cancelar</a
+        >
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock content %}
